@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
 
-export default function TopNav() {
-  const navItems = [
-    { id: "about", label: "About" },
-    { id: "skills-projects", label: "Skills & Projects" },
-    { id: "certificates-references", label: "Certificates & References" },
-  ];
+const navItems = [
+  { id: "about", label: "About" },
+  { id: "skills-projects", label: "Skills & Projects" },
+  { id: "certificates-references", label: "Certificates & References" },
+];
 
+export default function TopNav() {
   const [active, setActive] = useState("about");
 
   useEffect(() => {
