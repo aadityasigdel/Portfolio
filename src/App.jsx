@@ -18,8 +18,16 @@ function App() {
     event.preventDefault()
     const section = document.querySelector(target)
     if (!section) return
-    const top = section.getBoundingClientRect().top + window.scrollY - 24
-    window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    const start = window.scrollY
+    const destination = section.getBoundingClientRect().top + start - 24
+    const distance = destination - start
+    const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1050
+    if (!duration) { window.scrollTo(0, destination) } else {
+      const startedAt = performance.now()
+      const easeInOut = (progress) => progress < .5 ? 2 * progress * progress : 1 - ((-2 * progress + 2) ** 2) / 2
+      const step = (now) => { const progress = Math.min((now - startedAt) / duration, 1); window.scrollTo(0, start + distance * easeInOut(progress)); if (progress < 1) requestAnimationFrame(step) }
+      requestAnimationFrame(step)
+    }
     closeMenu()
   }
   return <div className="site-shell">
