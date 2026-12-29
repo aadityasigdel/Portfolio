@@ -1,7 +1,7 @@
-import { useEffect, useRef } from 'react'
-import * as THREE from 'three'
+import { lazy, Suspense, useState } from 'react'
 import './App.css'
 
+const ParticleField = lazy(() => import('./Components/ParticleField'))
 const projects = [
   { number:'01', name:'ResolveNow', type:'Full-stack platform', description:'A complaint management platform that gives citizens, organizations, staff, and administrators a controlled path from submission to resolution.', stack:['React','Node.js','PostgreSQL','Socket.IO','Redis'], features:['Role-based complaint workflows','Protected uploads and authorization','Map-based complaint visualization','Validation, pagination, logging, and tests'], repo:'https://github.com/aadityasigdel/ResolveNow', accent:'teal' },
   { number:'02', name:'CodeNLearn', type:'Learning platform', description:'An interactive coding and learning platform built around practice, feedback, and measurable study progress.', stack:['React','Node.js','Express','PostgreSQL','Playwright'], features:['Browser-based coding exercises','Visible output, errors, tests, and timeouts','Progress, notes, bookmarks, and study tools','Vitest and Playwright coverage'], repo:'https://github.com/aadityasigdel/CodeNLearn', accent:'blue' },
@@ -11,42 +11,13 @@ const projects = [
 const skillGroups = [['Frontend','React','JavaScript','TypeScript','Redux Toolkit','Tailwind CSS'],['Backend','Node.js','Express','REST APIs','Socket.IO','Axios'],['Data & delivery','PostgreSQL','Prisma','Redis','Docker','Git'],['Quality','Playwright','Vitest','Validation','Logging','Accessibility']]
 const Arrow = () => <span aria-hidden="true">↗</span>
 
-function ParticleField() {
-  const mountRef = useRef(null)
-  useEffect(() => {
-    const mount = mountRef.current
-    if (!mount) return undefined
-    const scene = new THREE.Scene()
-    const camera = new THREE.PerspectiveCamera(55, mount.clientWidth / mount.clientHeight, 0.1, 100)
-    camera.position.z = 5
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true })
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8))
-    renderer.setSize(mount.clientWidth, mount.clientHeight)
-    mount.appendChild(renderer.domElement)
-    const geometry = new THREE.BufferGeometry()
-    const points = new Float32Array(900 * 3)
-    for (let i = 0; i < points.length; i += 3) { points[i] = (Math.random() - 0.5) * 9; points[i + 1] = (Math.random() - 0.5) * 6; points[i + 2] = (Math.random() - 0.5) * 5 }
-    geometry.setAttribute('position', new THREE.BufferAttribute(points, 3))
-    const material = new THREE.PointsMaterial({ color: 0x4dffd2, size: 0.018, transparent: true, opacity: 0.8 })
-    const particles = new THREE.Points(geometry, material)
-    scene.add(particles)
-    const pointer = { x: 0, y: 0 }
-    const onMove = (event) => { pointer.x = (event.clientX / window.innerWidth - 0.5) * 0.18; pointer.y = (event.clientY / window.innerHeight - 0.5) * 0.12 }
-    const onResize = () => { camera.aspect = mount.clientWidth / mount.clientHeight; camera.updateProjectionMatrix(); renderer.setSize(mount.clientWidth, mount.clientHeight) }
-    window.addEventListener('pointermove', onMove); window.addEventListener('resize', onResize)
-    let frame
-    const animate = () => { particles.rotation.y += 0.0008; particles.rotation.x += 0.00025; particles.position.x += (pointer.x - particles.position.x) * 0.025; particles.position.y += (-pointer.y - particles.position.y) * 0.025; renderer.render(scene, camera); frame = requestAnimationFrame(animate) }
-    animate()
-    return () => { cancelAnimationFrame(frame); window.removeEventListener('pointermove', onMove); window.removeEventListener('resize', onResize); geometry.dispose(); material.dispose(); renderer.dispose(); mount.removeChild(renderer.domElement) }
-  }, [])
-  return <div className="particle-field" ref={mountRef} aria-hidden="true" />
-}
-
 function App() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const closeMenu = () => setMenuOpen(false)
   return <div className="site-shell">
-    <header className="topbar"><a className="wordmark" href="#top" aria-label="Aaditya Sigdel home"><span>AS</span> Aaditya Sigdel</a><nav aria-label="Primary navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a className="nav-cta" href="#contact">Let&apos;s talk <Arrow /></a></nav></header>
+    <header className="topbar"><a className="wordmark" href="#top" aria-label="Aaditya Sigdel home"><span>AS</span> Aaditya Sigdel</a><button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? 'Close' : 'Menu'}</button><nav id="primary-navigation" className={menuOpen ? 'is-open' : ''} aria-label="Primary navigation"><a href="#work" onClick={closeMenu}>Work</a><a href="#experience" onClick={closeMenu}>Experience</a><a href="#about" onClick={closeMenu}>About</a><a className="nav-cta" href="#contact" onClick={closeMenu}>Let&apos;s talk <Arrow /></a></nav></header>
     <main id="top">
-      <section className="hero wrap"><ParticleField /><div className="hero-copy"><p className="eyebrow"><span className="status-dot" /> SYSTEM ONLINE · AVAILABLE FOR OPPORTUNITIES</p><h1>Full-stack developer building <em>reliable</em> web and desktop applications.</h1><p className="hero-lede">I&apos;m Aaditya — a developer in Koshi, Nepal focused on thoughtful interfaces, dependable Node.js backends, and product decisions that hold up beyond the demo.</p><div className="hero-actions"><a className="button button-dark" href="#work">View projects <Arrow /></a><a className="button button-ghost" href="#contact">Contact me <Arrow /></a></div><div className="social-row"><a href="https://github.com/aadityasigdel" target="_blank" rel="noreferrer">GitHub <Arrow /></a><a href="https://www.linkedin.com/in/aaditya-sigdel-902539284/" target="_blank" rel="noreferrer">LinkedIn <Arrow /></a></div></div><div className="hero-aside" aria-label="Developer profile summary"><div className="profile-mark">AS</div><div><p className="aside-label">NODE / REACT / SYSTEMS</p><p className="aside-value">Koshi, Nepal</p></div><div className="aside-rule" /><div><p className="aside-label">CURRENT MODE</p><p className="aside-value">Building with intent_</p></div></div></section>
+      <section className="hero wrap"><Suspense fallback={<div className="particle-field particle-fallback" aria-hidden="true" />}><ParticleField /></Suspense><div className="hero-copy"><p className="eyebrow"><span className="status-dot" /> SYSTEM ONLINE · AVAILABLE FOR OPPORTUNITIES</p><h1>Full-stack developer building <em>reliable</em> web and desktop applications.</h1><p className="hero-lede">I&apos;m Aaditya — a developer in Koshi, Nepal focused on thoughtful interfaces, dependable Node.js backends, and product decisions that hold up beyond the demo.</p><div className="hero-actions"><a className="button button-dark" href="#work">View projects <Arrow /></a><a className="button button-ghost" href="#contact">Contact me <Arrow /></a></div><div className="social-row"><a href="https://github.com/aadityasigdel" target="_blank" rel="noreferrer">GitHub <Arrow /></a><a href="https://www.linkedin.com/in/aaditya-sigdel-902539284/" target="_blank" rel="noreferrer">LinkedIn <Arrow /></a></div></div><div className="hero-aside" aria-label="Developer profile summary"><div className="profile-mark">AS</div><div><p className="aside-label">NODE / REACT / SYSTEMS</p><p className="aside-value">Koshi, Nepal</p></div><div className="aside-rule" /><div><p className="aside-label">CURRENT MODE</p><p className="aside-value">Building with intent_</p></div></div></section>
       <section id="about" className="intro-band"><div className="wrap intro-grid"><p className="section-kicker">01 / The short version</p><div><h2>I like the part where a product becomes dependable.</h2><p>I&apos;m completing a BSc (Hons) Computing degree while building full-stack systems that connect clear user flows to well-structured data and APIs. My strongest work sits at the intersection of frontend craft, backend reasoning, and a healthy respect for edge cases.</p></div></div></section>
       <section className="skills-section wrap"><div className="section-heading"><div><p className="section-kicker">02 / Toolkit</p><h2>Technical range, grounded in practice.</h2></div><p>These are the tools I reach for when turning an idea into something testable and useful.</p></div><div className="skills-grid">{skillGroups.map(([title,...items])=><div className="skill-group" key={title}><h3>{title}</h3><div className="skill-list">{items.map(item=><span key={item}>{item}</span>)}</div></div>)}</div></section>
       <section id="work" className="work-section"><div className="wrap"><div className="section-heading"><div><p className="section-kicker">03 / Selected work</p><h2>Projects with a reason to exist.</h2></div><p>Each project is a chance to make a system clearer — for the person using it and the developer maintaining it.</p></div><div className="project-list">{projects.map(project=><article className={`project-card ${project.accent}`} key={project.name}><div className="project-top"><span className="project-number">{project.number}</span><span className="project-type">{project.type}</span><a className="project-link" href={project.repo} target="_blank" rel="noreferrer" aria-label={`View ${project.name} on GitHub`}>GitHub <Arrow /></a></div><div className="project-body"><div><h3>{project.name}</h3><p>{project.description}</p></div><div className="project-detail"><p className="detail-label">Built around</p><ul>{project.features.map(feature=><li key={feature}>{feature}</li>)}</ul></div></div><div className="stack">{project.stack.map(item=><span key={item}>{item}</span>)}</div></article>)}</div></div></section>
