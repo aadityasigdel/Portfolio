@@ -17,6 +17,10 @@ nav a:not(.nav-cta):hover,.social-row a:hover,.project-link:hover { color:var(--
 .menu-toggle { display:none; background:transparent; border:1px solid var(--line); color:var(--ink); padding:10px 14px; font:12px 'DM Mono',monospace; }
 .hero { min-height:690px; display:grid; grid-template-columns:minmax(0,1fr) 300px; align-items:center; gap:80px; padding-block:96px; position:relative; isolation:isolate; }
 .particle-field { position:absolute; inset:0; z-index:0; opacity:1; cursor:crosshair; pointer-events:auto; background:radial-gradient(circle at 68% 48%,rgba(20,220,180,.22),transparent 34%),radial-gradient(circle at 30% 55%,rgba(20,100,170,.12),transparent 42%); }
+.global-scene { position:fixed; inset:0; z-index:0; pointer-events:auto; opacity:.36; }
+.global-scene .particle-field { position:absolute; }
+.hero > .particle-field { display:none; }
+.topbar, main, .footer { position:relative; z-index:1; }
 .particle-field canvas { width:100%; height:100%; display:block; }
 .particle-fallback { background:radial-gradient(circle at 65% 45%,rgba(20,180,150,.18),transparent 42%); }
 .hero-copy,.hero-aside { position:relative; z-index:1; }
