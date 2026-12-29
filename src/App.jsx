@@ -16,7 +16,10 @@ function App() {
   const closeMenu = () => setMenuOpen(false)
   const scrollToSection = (event, target) => {
     event.preventDefault()
-    document.querySelector(target)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
+    const section = document.querySelector(target)
+    if (!section) return
+    const top = section.getBoundingClientRect().top + window.scrollY - 24
+    window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
     closeMenu()
   }
   return <div className="site-shell">
