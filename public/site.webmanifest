@@ -1,0 +1,10 @@
+{
+  "name": "Aaditya Sigdel — Full-stack Developer Portfolio",
+  "short_name": "Aaditya Sigdel",
+  "description": "Portfolio of Aaditya Sigdel, also known as Aditya Sigdel, a full-stack developer from Nepal.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050b12",
+  "theme_color": "#050b12",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
