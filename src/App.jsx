@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import './App.css'
+/* eslint-disable react/prop-types */
 
 const ParticleField = lazy(() => import('./Components/ParticleField'))
 const projects = [
@@ -24,8 +25,6 @@ function DetailPage({ data }) {
 }
 
 function App() {
-  const route = caseStudies[window.location.pathname]
-  if (route) return <DetailPage data={route} />
   const [menuOpen, setMenuOpen] = useState(false)
   const [contactOpen, setContactOpen] = useState(false)
   const [copied, setCopied] = useState('')
@@ -33,6 +32,8 @@ function App() {
   const openContact = (event) => { event.preventDefault(); closeMenu(); setContactOpen(true) }
   const copyContact = async (value, label) => { try { await navigator.clipboard.writeText(value) } catch { const input = document.createElement('textarea'); input.value = value; input.style.position = 'fixed'; input.style.opacity = '0'; document.body.appendChild(input); input.select(); document.execCommand('copy'); input.remove() }; setCopied(label); window.setTimeout(() => setCopied(''), 1600) }
   useEffect(() => { const onKeyDown = (event) => { if (event.key === 'Escape') setContactOpen(false) }; if (contactOpen) { document.body.style.overflow = 'hidden'; document.addEventListener('keydown', onKeyDown) }; return () => { document.body.style.overflow = ''; document.removeEventListener('keydown', onKeyDown) } }, [contactOpen])
+  const route = caseStudies[window.location.pathname]
+  if (route) return <DetailPage data={route} />
   const scrollToSection = (event, target) => {
     event.preventDefault()
     const section = document.querySelector(target)
