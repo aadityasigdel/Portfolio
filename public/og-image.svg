@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#050b12"/>
+  <path d="M0 80h1200M0 160h1200M0 240h1200M0 320h1200M0 400h1200M0 480h1200M0 560h1200" stroke="#12302f" stroke-width="2" opacity=".55"/>
+  <circle cx="970" cy="315" r="190" fill="none" stroke="#4dffd2" stroke-width="2" opacity=".35"/>
+  <circle cx="970" cy="315" r="125" fill="none" stroke="#4dffd2" stroke-width="1" opacity=".65"/>
+  <text x="88" y="125" fill="#4dffd2" font-family="monospace" font-size="20" letter-spacing="4">AADITYA SIGDEL // PORTFOLIO.EXE</text>
+  <text x="88" y="285" fill="#d7fff4" font-family="Arial, sans-serif" font-size="68" font-weight="700">Full-stack Developer</text>
+  <text x="88" y="350" fill="#91b2ab" font-family="Arial, sans-serif" font-size="28">React · Node.js · PostgreSQL · Electron</text>
+  <text x="88" y="525" fill="#4dffd2" font-family="monospace" font-size="18">SYSTEMS / INTERFACES / PRODUCT ENGINEERING</text>
+</svg>
