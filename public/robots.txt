@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://aadityasigdel1.np.com/sitemap.xml
+Sitemap: https://aadityasigdel1.com.np/sitemap.xml
